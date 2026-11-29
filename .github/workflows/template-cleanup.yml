@@ -23,7 +23,7 @@ jobs:
           sed -e "s|%NAME%|$name|g" -e "s|%REPOSITORY%|$GITHUB_REPOSITORY|g" \
             .github/template-cleanup/README.md > README.md
           sed -i "s|^rootProject.name = .*|rootProject.name = \"$name\"|" settings.gradle.kts
-          rm -r .github/template-cleanup .github/workflows/template-cleanup.yml LICENSE
+          rm -r .github/template-cleanup .github/workflows/template-cleanup.yml .revmux LICENSE
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "Template cleanup"
