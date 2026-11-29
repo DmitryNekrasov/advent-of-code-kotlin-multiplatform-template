@@ -1,0 +1,8 @@
+.gradle
+.kotlin
+build/
+.idea
+.DS_Store
+
+# Advent of Code asks not to publish the puzzle inputs.
+src/commonTest/kotlin/**/*.txt
