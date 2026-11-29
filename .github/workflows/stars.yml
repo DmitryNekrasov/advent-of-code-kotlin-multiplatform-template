@@ -28,15 +28,16 @@ jobs:
       - name: Publish the badge
         run: |
           stars=$(git log --format=%s | grep -cE '\bAC$' || true)
-          # A push that adds no star does not need shields.io.
-          if [ "$(git log -1 --format=%s origin/badges 2>/dev/null)" = "Stars: $stars" ]; then
+          url="https://img.shields.io/badge/%F0%9F%8E%84AoC-%E2%AD%90${stars}-forestgreen?labelColor=darkred"
+          # The commit on badges keeps the URL of its image in the body, so a push that changes
+          # neither the count nor this URL does not need shields.io.
+          if [ "$(git log -1 --format=%b origin/badges 2>/dev/null)" = "$url" ]; then
             echo "The badge already shows $stars."
             exit 0
           fi
-          curl -fsSL --retry 3 -o stars.svg \
-            "https://img.shields.io/badge/%F0%9F%8E%84AoC-%E2%AD%90${stars}-forestgreen?labelColor=darkred"
+          curl -fsSL --retry 3 -o stars.svg "$url"
           tree=$(printf '100644 blob %s\tstars.svg\n' "$(git hash-object -w stars.svg)" | git mktree)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          commit=$(git commit-tree "$tree" -m "Stars: $stars")
+          commit=$(git commit-tree "$tree" -m "Stars: $stars" -m "$url")
           git push --force origin "$commit:refs/heads/badges"
