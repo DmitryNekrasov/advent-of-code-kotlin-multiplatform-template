@@ -1,0 +1,34 @@
+name: Template cleanup
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    name: Replace the template files
+    # Runs once, in a repository created from the template, because it deletes its own file.
+    if: github.event.repository.name != 'advent-of-code-kotlin-multiplatform-template' && !github.event.repository.is_template
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Write the README and the project name
+        run: |
+          name="${GITHUB_REPOSITORY##*/}"
+          sed -e "s|%NAME%|$name|g" -e "s|%REPOSITORY%|$GITHUB_REPOSITORY|g" \
+            .github/template-cleanup/README.md > README.md
+          sed -i "s|^rootProject.name = .*|rootProject.name = \"$name\"|" settings.gradle.kts
+          rm -r .github/template-cleanup .github/workflows/template-cleanup.yml LICENSE
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git commit -m "Template cleanup"
+          git push
