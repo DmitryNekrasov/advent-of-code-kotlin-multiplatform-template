@@ -17,12 +17,12 @@ year=2026
 gh repo create "AoC-$year" --public \
   --template DmitryNekrasov/advent-of-code-kotlin-multiplatform-template
 gh repo edit "$(gh api user --jq .login)/AoC-$year" --description "Advent of Code $year" --add-topic \
-  "advent-of-code,advent-of-code-$year,advent-of-code-$year-in-kotlin,advent-of-code-$year-kotlin,advent-of-code-in-kotlin,aoc,aoc-$year,aoc-$year-in-kotlin,aoc-$year-kotlin,aoc-in-kotlin"
+  "advent-of-code,advent-of-code-$year,advent-of-code-$year-in-kotlin,advent-of-code-$year-kotlin,advent-of-code-in-kotlin,aoc,aoc-$year,aoc-$year-in-kotlin,aoc-$year-kotlin,aoc-in-kotlin,kodvent"
 ```
 
 The green "Use this template" button works too. GitHub does not copy the description and the topics from a template, and a workflow is not allowed to set them, so after the button run the second command yourself, with the name of your repository. Do not fork the template. A fork keeps the name and the template flag, and the workflows skip a repository that has either.
 
-Right after the repository is created, the `Template cleanup` workflow replaces this README with a short one that links back here, sets the Gradle project name to the name of the repository, and deletes the `LICENSE` file and itself. It takes about 20 seconds, so clone the repository when the `Template cleanup` commit is there:
+Right after the repository is created, the `Template cleanup` workflow replaces this README with a short one that links back here, sets the Gradle project name to the name of the repository, and deletes the `LICENSE` file, the review profile in `.revmux` and itself. It takes about 20 seconds, so clone the repository when the `Template cleanup` commit is there:
 
 ```sh
 gh repo clone "AoC-$year"
