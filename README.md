@@ -20,7 +20,7 @@ gh repo edit "$(gh api user --jq .login)/AoC-$year" --description "Advent of Cod
   "advent-of-code,advent-of-code-$year,advent-of-code-$year-in-kotlin,advent-of-code-$year-kotlin,advent-of-code-in-kotlin,aoc,aoc-$year,aoc-$year-in-kotlin,aoc-$year-kotlin,aoc-in-kotlin"
 ```
 
-The green "Use this template" button works too. GitHub does not copy the description and the topics from a template, and a workflow is not allowed to set them, so after the button run the second command yourself, with the name of your repository. Do not fork the template, because the workflows do not run in a fork.
+The green "Use this template" button works too. GitHub does not copy the description and the topics from a template, and a workflow is not allowed to set them, so after the button run the second command yourself, with the name of your repository. Do not fork the template. A fork keeps the name and the template flag, and the workflows skip a repository that has either.
 
 Right after the repository is created, the `Template cleanup` workflow replaces this README with a short one that links back here, sets the Gradle project name to the name of the repository, and deletes the `LICENSE` file and itself. It takes about 20 seconds, so clone the repository when the `Template cleanup` commit is there:
 
@@ -66,13 +66,15 @@ The days from `day02` to `day12` look the same.
 
 The input files are empty until you fill them, so a new repository passes its tests. Advent of Code [asks not to publish the inputs](https://adventofcode.com/about#faq_copying), which is why `.gitignore` excludes them. Gradle creates the missing ones on every sync in IntelliJ IDEA and before every test run.
 
+The JVM tests run with a 4 GB heap and a 64 MB stack. The native tests keep the default stack of the main thread, so a deep recursion that passes on the JVM can still overflow there, and then the native run ends with `Test running process exited unexpectedly`.
+
 ## Stars badge
 
 The README of your repository shows the badge under the title. With 24 stars it looks like this:
 
 ![Advent of Code stars](https://img.shields.io/badge/%F0%9F%8E%84AoC-%E2%AD%9024-forestgreen?labelColor=darkred)
 
-The `Stars badge` workflow runs on every push to `main`. It counts the commits whose subject ends with the word `AC`, gets the image from [shields.io](https://shields.io/), and publishes it as `stars.svg` on the `badges` branch. The README loads the image from there. The workflow does not commit to `main`, so your local branch does not fall behind.
+The `Stars badge` workflow runs on every push to `main` and counts the commits whose subject ends with the word `AC`. When the badge has to change, it gets the image from [shields.io](https://shields.io/) and publishes it as `stars.svg` on the `badges` branch. The README loads the image from there. The workflow does not commit to `main`, so your local branch does not fall behind.
 
 - `Day 3, Part 1: AC` is a star. `Day 2, Part 2: AC on pretest` is not, and its revert is not either.
 - Every run counts the whole history, so an amended or force-pushed commit does not break the number.
