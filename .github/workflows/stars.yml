@@ -1,0 +1,49 @@
+name: Stars badge
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# Every run counts the whole history, so a newer run makes an older one useless.
+concurrency:
+  group: stars-badge
+  cancel-in-progress: true
+
+jobs:
+  stars:
+    name: Update the stars badge
+    # The template itself has no solutions and no badge.
+    if: github.event.repository.name != 'advent-of-code-kotlin-multiplatform-template' && !github.event.repository.is_template
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the whole history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Count the commits whose subject ends with AC
+        id: count
+        run: echo "stars=$(git log --format=%s | grep -cE '\bAC$' || true)" >> "$GITHUB_OUTPUT"
+
+      # The badge is the only file of the badges branch, so there are no commits on main.
+      - name: Publish the badge
+        env:
+          STARS: ${{ steps.count.outputs.stars }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          curl -fsSL --retry 3 -o stars.svg \
+            "https://img.shields.io/badge/%F0%9F%8E%84AoC-%E2%AD%90${STARS}-forestgreen?labelColor=darkred"
+          blob=$(git hash-object -w stars.svg)
+          if [ "$(git rev-parse --quiet --verify origin/badges:stars.svg)" = "$blob" ]; then
+            echo "The badge already shows $STARS."
+            exit 0
+          fi
+          tree=$(printf '100644 blob %s\tstars.svg\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" -m "Stars: $STARS")
+          git push --force origin "$commit:refs/heads/badges"
