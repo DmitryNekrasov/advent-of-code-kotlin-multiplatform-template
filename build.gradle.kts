@@ -66,7 +66,8 @@ tasks.withType<AbstractTestTask>().configureEach {
 }
 
 // Gradle gives a test JVM a 512 MB heap and the default thread stack, which a search over many states
-// or a recursion over a whole puzzle grid can exceed.
+// or a recursion over a whole puzzle grid can exceed. This is for the JVM only: a native test keeps
+// the default stack of its main thread.
 tasks.withType<Test>().configureEach {
     maxHeapSize = "4g"
     jvmArgs("-Xss64m")
