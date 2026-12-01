@@ -61,7 +61,7 @@ The days from `day02` to `day12` look the same.
    ./gradlew jvmTest --tests 'day03.*'   # only day 3
    ```
 
-   The 2 `WithFullData` tests print `result = ...`, which is the answer to submit.
+   The 2 `WithFullData` tests print `Part 1 result = ...` and `Part 2 result = ...`, which are the answers to submit.
 5. When the answer is accepted, commit with a subject that ends with `AC`, like `Day 3, Part 1: AC`.
 
 The input files are empty until you fill them, so a new repository passes its tests. Advent of Code [asks not to publish the inputs](https://adventofcode.com/about#faq_copying), which is why `.gitignore` excludes them. Gradle creates the missing ones on every sync in IntelliJ IDEA and before every test run.
