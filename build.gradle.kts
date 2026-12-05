@@ -23,7 +23,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.dmitrynekrasov:kodvent:0.4.2")
+            implementation("io.github.dmitrynekrasov:kodvent:0.4.3")
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
