@@ -4,7 +4,7 @@ A template for [Advent of Code](https://adventofcode.com/) solutions in Kotlin M
 
 - The solutions build and run for the JVM and for the native target of the host, for example `macosArm64` on a Mac with Apple silicon.
 - The [kodvent](https://github.com/DmitryNekrasov/kodvent) library is already a dependency, so its grids, graph search and data structures are available in every solution.
-- All 12 days are there from the start. Each day has a solution class, a test class with 4 tests and an empty `README.md` for the write-up.
+- All 12 days are there from the start. Each day has a solution class, a test class with 2 tests for each part and an empty `README.md` for the write-up.
 - Gradle creates the puzzle input files when they are missing, and git ignores them.
 - The README of your repository shows a stars badge under the title. It counts the commits whose subject ends with `AC`.
 
@@ -45,13 +45,13 @@ src
         └── Day01.txt         your puzzle input, ignored by git
 ```
 
-The days from `day02` to `day12` look the same.
+The days from `day02` to `day11` look the same. The last day has only one puzzle, so `Day12` has `solve` instead of `part1` and `part2`, and `Day12Test.kt` tests it on the sample and on the full input.
 
 ## Solve a day
 
 1. Paste the sample from the puzzle text into `DayNN_test01.txt` and your puzzle input into `DayNN.txt`.
-2. In `DayNNTest.kt`, replace the expected `0` of the 2 `WithTestData` tests with the answers from the puzzle text. If the input needs parsing, do it in the `readInput` function of the test.
-3. Write `part1` and `part2` in `DayNN.kt`. Use only common Kotlin there. `jvmTest` also accepts a JVM class like `java.util.PriorityQueue`, but the native build fails on it. kodvent has a `Heap` for this.
+2. In `DayNNTest.kt`, replace the expected `0` of the `WithTestData` tests with the answers from the puzzle text. If the input needs parsing, do it in the `readInput` function of the test.
+3. Write `part1` and `part2` in `DayNN.kt`, or `solve` in `Day12.kt`. Use only common Kotlin there. `jvmTest` also accepts a JVM class like `java.util.PriorityQueue`, but the native build fails on it. kodvent has a `Heap` for this.
 4. Run the tests. In IntelliJ IDEA the gutter icon lets you choose the target. From the command line:
 
    ```sh
@@ -61,7 +61,7 @@ The days from `day02` to `day12` look the same.
    ./gradlew jvmTest --tests 'day03.*'   # only day 3
    ```
 
-   The 2 `WithFullData` tests print `Part 1 result = ...` and `Part 2 result = ...`, which are the answers to submit.
+   The `WithFullData` tests print the answers to submit: `Part 1 result = ...` and `Part 2 result = ...`, or `Result = ...` on day 12.
 5. When the answer is accepted, commit with a subject that ends with `AC`, like `Day 3, Part 1: AC`.
 
 The input files are empty until you fill them, so a new repository passes its tests. Advent of Code [asks not to publish the inputs](https://adventofcode.com/about#faq_copying), which is why `.gitignore` excludes them. Gradle creates the missing ones on every sync in IntelliJ IDEA and before every test run.
