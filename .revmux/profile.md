@@ -5,7 +5,7 @@
 - A GitHub template repository for Advent of Code solutions in Kotlin Multiplatform. It has one
   maintainer. A user creates a repository from it once a year and solves the puzzles there.
 - It has no logic of its own. It is a Gradle build for the JVM and for the native target of the host,
-  the kodvent library as a dependency, a small file reader for the tests, 12 identical day skeletons,
+  the kodvent library as a dependency, a small file reader for the tests, 12 day skeletons,
   2 workflows and 2 READMEs.
 - A repository created from the template gets a copy of every file at that moment and no update
   later. `Template cleanup` runs there once, and `Stars badge` on every push to `main`.
@@ -65,9 +65,11 @@ it. Noise here:
 - `Template cleanup` deletes `LICENSE`, `.revmux` and its own file in a created repository.
 - A workflow cannot set the description and the topics of a repository, so the README gives `gh`
   commands for them.
-- The 12 day skeletons are committed files, the same except for the day number. They follow the
-  skeleton the maintainer uses by hand, which is a class with `part1` and `part2`, and a test with a
-  companion object and a private `readInput`, where the parsing of a day goes.
+- The 12 day skeletons are committed files. They follow the skeleton the maintainer uses by hand,
+  which is a class with `part1` and `part2`, and a test with a companion object and a private
+  `readInput`, where the parsing of a day goes. Days 1 to 11 are the same except for the day
+  number. The last day has only one puzzle, so `Day12` has `solve` instead of the 2 parts, with a
+  test on the sample and one on the full input that prints `Result = ...`.
 - The input files are created empty, and the skeleton tests expect 0, so a new repository passes its
   tests. Git ignores the input files.
 - `createInputFiles` runs before `prepareKotlinIdeaImport`, the task IntelliJ IDEA runs on a Gradle
